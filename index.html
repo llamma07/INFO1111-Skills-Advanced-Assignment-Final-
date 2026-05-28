@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Products</h1>
+  <div id="output">Loading...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const client = supabase.createClient(
+      'https://baowfzaherrhuwffoedd.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhb3dmemFoZXJyaHV3ZmZvZWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MzI3ODksImV4cCI6MjA4NzMwODc4OX0.fA07idlyDQMLFf19fWLKebvLstJMnRl0uev03VRRBCA'
+    );
+
+    async function loadProducts() {
+      const { data, error } = await client.from('product_data').select('*');
+      if (error) return document.getElementById('output').textContent = error.message;
+
+      document.getElementById('output').innerHTML = data
+        .map(p => `<p>${p.id} — ${p.product_name} — ${p.quantity}</p>`)
+        .join('');
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
