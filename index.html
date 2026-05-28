@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Supabase App</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="loading"><p>Loading...</p></div>
+
+  <div id="auth-section">
+    <div class="card">
+      <h2>Welcome</h2>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('signin')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <div id="signin-form">
+        <input type="email" id="signin-email" placeholder="Email"/>
+        <input type="password" id="signin-password" placeholder="Password"/>
+        <button onclick="handleSignIn()">Sign In</button>
+      </div>
+      <div id="signup-form" style="display:none">
+        <input type="email" id="signup-email" placeholder="Email"/>
+        <input type="password" id="signup-password" placeholder="Password (min. 6 chars)"/>
+        <button onclick="handleSignUp()">Create Account</button>
+      </div>
+      <p id="auth-msg"></p>
+    </div>
+  </div>
+
+  <div id="dashboard" style="display:none">
+    <button onclick="handleSignOut()">Sign out</button>
+    <p>Email: <span id="user-email"></span></p>
+    <p>Created: <span id="user-created"></span></p>
+    <p>Time since: <span id="time-since"></span></p>
+    <p>ID: <span id="user-id"></span></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

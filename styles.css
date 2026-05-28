@@ -1,0 +1,31 @@
+body {
+  font-family: sans-serif;
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 1rem;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.8rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.tab-btn.active { font-weight: bold; }
+
+#auth-msg { color: red; margin-top: 0.5rem; }
+#loading { color: grey; }
